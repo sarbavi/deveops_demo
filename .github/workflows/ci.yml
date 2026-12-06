@@ -1,0 +1,25 @@
+'''yaml
+name:HTML website CI
+
+on:
+ push:
+  branches:
+  -main
+  pull_reques:
+  branches:
+  -main
+
+jobs:
+check-html:
+runs-on:ubuntu-latest
+steps:
+-name:checkout repository
+uses:actionscheckout@v4
+-name:check HTML file
+run:|
+test -f index.html
+echo "Success! index.html exists"
+
+-name:Display Success message
+run:echo"CI workflow compleated successfully"
+
